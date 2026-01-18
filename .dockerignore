@@ -1,0 +1,11 @@
+
+.env
+.gitignore
+Makefile
+.python-version
+nohup.out
+alembic.ini
+
+env
+logs
+alembic/versions/*

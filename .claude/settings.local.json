@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "WebSearch",
+      "mcp__search__brave_web_search",
+      "Bash(python:*)",
+      "WebFetch(domain:docs.claude.com)",
+      "Bash(tree -L 2 -I '__pycache__|venv|.git|alembic|frontend|tests|logs|upload' /Users/wxhou/Documents/smartform)",
+      "Bash(git config:*)",
+      "Bash(read:*)",
+      "Bash(echo:*)"
+    ]
+  }
+}

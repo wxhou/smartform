@@ -1,0 +1,81 @@
+version: "3"
+
+networks:
+  backend_network:
+services:
+
+  smartform:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    command: gunicorn main:app --workers 1 --worker-class uvicorn.workers.UvicornWorker --bind 0.0.0.0:8000
+    container_name: smartform
+    env_file:
+      - .env
+    volumes:
+      - ${VOLUMES_DIR}/upload:/smartform/upload
+      - ${VOLUMES_DIR}/logs:/smartform/logs
+      - ${VOLUMES_DIR}/migrations:/smartform/migrations
+    ports:
+      - "${SMARTFORM_PORT}:8299"
+    networks:
+      - backend_network
+    logging:
+      driver: json-file
+      options:
+        max-size: 200m
+        max-file: "10"
+    depends_on:
+      - smartform_db
+      - smartform_redis
+    restart: always
+    tty: true
+    stdin_open: true
+
+# smartform_editor:
+  #   container_name: smartform_editor
+  #   environment:
+  #     - TZ=Asia/Shanghai
+  #   ports:
+  #     - "${SMARTFORM_EDITOR_PORT}:3000"
+  #   dns:
+  #     - 223.5.5.5
+  #   logging:
+  #     driver: json-file
+  #     options:
+  #       max-size: 200m
+  #       max-file: "10"
+  #   restart: always
+
+
+  smartform_db:
+    image: mysql:8.0.35
+    environment:
+      - TZ=Asia/Shanghai
+      - MYSQL_ROOT_PASSWORD=123456
+      - MYSQL_DATABASE=db_smartform
+    volumes:
+      - ${VOLUMES_DIR}/mysql:/var/lib/mysql
+    networks:
+      - backend_network
+    logging:
+      driver: json-file
+      options:
+        max-size: 200m
+        max-file: "10"
+    restart: always
+
+  smartform_redis:
+    image: redis:6.2.2
+    environment:
+      - TZ=Asia/Shanghai
+    volumes:
+      - ${VOLUMES_DIR}/redis:/data
+    networks:
+      - backend_network
+    logging:
+      driver: json-file
+      options:
+        max-size: 200m
+        max-file: "10"
+    restart: always

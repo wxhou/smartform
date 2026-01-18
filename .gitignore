@@ -1,0 +1,15 @@
+
+.env
+nohup.out
+
+env/
+logs/
+.roo/
+alembic/versions/**.py
+.DS_Store
+.vscode
+**.pyc
+upload/*
+YJ*/
+openspec/
+AGENTS.md
